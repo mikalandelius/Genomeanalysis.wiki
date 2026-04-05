@@ -1,3 +1,3 @@
-The project centers around the paper _Chromosome-level genome assembly of Niphotrichum japonicum provides new insights into heat stress responses in mosses_ by Zhou et al. published in Plant Science 2023. The aim is to reproduce selected parts of the results from the paper with a focus on genome assembly and gene expression analysis of the moss species N. japonicum. 
+The project centers around the paper _Chromosome-level genome assembly of Niphotrichum japonicum provides new insights into heat stress responses in mosses_ by Zhou et al. published in Plant Science 2023. The aim is to reproduce selected parts of the results from the paper with a focus on genome assembly and gene expression analysis of the moss species N. japonicum. The project uses different types of data, including Nanopore long reads, Illumina short reads, Illumina Hi-C reads and RNA-seq reads.
 
 General thoughts and discussions: 
