@@ -48,3 +48,5 @@ contains results from its corresponding analyses.
 - scripts: contains scripts used to run analyses.
 For a visual representation of the folder strucute, see
 folders_structure.txt.
+![My First Board](https://github.com/user-attachments/assets/39987533-e1f8-47df-ae7f-9cb351c2bc51)
+[My First Board.pdf](https://github.com/user-attachments/files/26628863/My.First.Board.pdf)
