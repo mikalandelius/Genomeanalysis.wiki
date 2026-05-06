@@ -1,13 +1,37 @@
 **Reads quality control**
 1. How is the quality of your data?
-2. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?
+When looking at the FastQC report, it can be seen that Nanopore long reads initially had a low overall "Per base sequence quality". Therefore, during trimming the flag -q 10 was used to filter the reads with Phred quality scores lower than 10. This corresponds to a threshold of 90% base call accuracy which is reasonable for Nanopore with higher error rates than short read sequencing technologies. 
+The "Sequence length distribution" showed a substantial proportion of very short reads, so the flag -l 500 was added to remove any reads shorter than 500 basepairs. The removed short reads are less informative than longer reads in the assembly and can also cause confusion during assembly since additional incorrect possibilities of assembly will be included. If for example, a read shorter which represents only a fragment of a particular repetitive region is present during assembly, it is hard for the software to decide in what copy of the repetitive region the fragment belongs to. 
+Finally, there was a lot of noise in the first 10 positions which made it reasonable to crop the start by adding the flag -headcrop 10. It is expected for Nanopore to show worse quality than Illumina due to the longer reads but I still seemed it fit to try a little bit of trimming on the long reads to investigate if the quality could improve without a lot of information getting lost. 
+
+However, the Illumina short reads och Hi-C reads already showed relatively high quality. This could be shown for example in the beginning where it looked like the adapters had already been trimmed and also since both had high "per base sequence quality" since all reads were in the green zone above Q20. The GC content graph followed a normal distribution, the adapter content was at 0 and the "per base sequence content" graph showed relative balance between the four nucleotides. These are all indications of good quality. Thereby the decision was made to not trim because trimming is not always better. Too much trimming can lead to important information being removed where for example the coverage decreases. 
+
+2. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses? 
+A failed "Per base sequence quality" can be due to the fact that Nanopore naturally has lower Phred scores than for example Illumina because of the longer produced reads. This means that incorrect base calls can be made which in turn lead to assembly errors. To decrease this risk, the low-quality reads are filtered out. 
+
+If the "Per sequence quality scores" fails, it can be due to Nanopore generally having a wide distribution of read qualities. This can lead to decreased assembly quality if reads with low Q values are not filtered out. 
+
+The "Per sequence GC content" fails if the distribution is not within the normal range. Generally, this can differ but if multiple peaks appear in the graph, it is suggested that contamination has been introduced during sampling. 
+
+The "Sequence Duplication Levels" fail if there are for example amplification artifacts from PCR (if not PCR-free) where identical or nearly identical reads are all kept for the sequencing step. Furthermore, if a genome has a high content of repetitive regions, which is possible for XXX C. Japonicum XXX since it is a eukaryote, these may be incorrectly interpreted as duplications of the same sequence. 
+
+A failed "Adapter content" suggests that adapters are still present in the ends of the reads. The adapters are added during library preparation and expected to be removed during pre-processing of the reads. If they are not removed, that can cause severe effects on the assembly since sequences in reads that in reality are not part of the genome will interfere with the quality of the assembly. It will be much harder to assemble if the adapters, that are not supposed to be there, are included. 
 
 **Reads preprocessing**
 
-3. How many reads have been discarded after trimming?
-4. How can this affect your future analyses and results?
-5. How is the quality of your data after trimming?
-6. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?
+3. How many reads have been discarded after trimming? 
+Before trimming: 1068862 reads
+After trimming: 350562 reads
+718300 reads (67%) have been removed which is a relatively large amount. This may be an issue if too much information was lost. However, since the lower end of the sequence length has gone from 40 to 500 and the higher end has not changed significantly, it is suggested that many shorter reads were discarded. 
+
+4. How can this affect your future analyses and results? 
+In this case of a high amount of discarded reads, future analyses may be affected with lower coverage and thereby worse genome assembly. However, since the assembly of Nanopore long reads is later polished with Illumina short reads that have lower error rates than the long reads, hopefully the final assembly still reaches relatively high quality. 
+
+5. How is the quality of your data after trimming? 
+When observing the FastQC report post-trimming for the Nanopore long reads, it is clear that the overall quality of the reads has improved. It seemed as the headcrop flag affected the quality the most. This was shown in the "Per base sequence quality" graph where the starting reads quality went from around 10 to 16. 
+
+6. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why? 
+Answered in question 1. 
 
 **Genome and Metagenome Assembly**
 
