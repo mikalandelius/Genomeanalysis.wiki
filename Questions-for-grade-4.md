@@ -16,7 +16,7 @@ If the "Per sequence quality scores" fails, it can be due to Nanopore generally 
 
 The "Per sequence GC content" fails if the distribution is not within the normal range. Generally, this can differ but if multiple peaks appear in the graph, it is suggested that contamination has been introduced during sampling. 
 
-The "Sequence Duplication Levels" fail if there are for example amplification artifacts from PCR (if not PCR-free) where identical or nearly identical reads are all kept for the sequencing step. Furthermore, if a genome has a high content of repetitive regions, which is possible for XXX C. Japonicum XXX since it is a eukaryote, these may be incorrectly interpreted as duplications of the same sequence. 
+The "Sequence Duplication Levels" fail if there are for example amplification artifacts from PCR (if not PCR-free) where identical or nearly identical reads are all kept for the sequencing step. Furthermore, if a genome has a high content of repetitive regions, which is possible for N. Japonicum since it is a eukaryote, these may be incorrectly interpreted as duplications of the same sequence. 
 
 A failed "Adapter content" suggests that adapters are still present in the ends of the reads. The adapters are added during library preparation and expected to be removed during pre-processing of the reads. If they are not removed, that can cause severe effects on the assembly since sequences in reads that in reality are not part of the genome will interfere with the quality of the assembly. It will be much harder to assemble if the adapters, that are not supposed to be there, are included. 
 
@@ -64,8 +64,13 @@ I did only try Flye to assemble but I assume that differences I would detect bet
 
 The expected difference in outputs also applies to when using the same assembler several times since the softwares do not run analyses that produce deterministic results. For example, Flye uses multithreading where the unpredictable order of a task being completed between threads can lead to different algorithmic decisions. This causes small variations in how the assembly graph is built and finally resolved. 
 
-11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?
-12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
+11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer? 
+
+K-mers are fragments of length k that are taken from sequencing reads. The are used by genome assemblers by for example finding overlap patterns and create assembly graphs. A small k will have an easier time detecting overlap and is better used on assemblies with low coverage. However, when the fragments are so small, it is. harder to detect and resolve repeats. A large k on the other hand will have better resolution of the repetitive regions and result in more specific overlap detection. Though, a large k requires a higher sequencing coverage and is more sensitive to sequencing errors. 
+
+12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing? 
+
+
 
 **Assembly evaluation**
 
