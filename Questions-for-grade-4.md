@@ -70,16 +70,46 @@ K-mers are fragments of length k that are taken from sequencing reads. The are u
 
 12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing? 
 
-
+These assemblers are trying with varying algorithms to correct the sequence reads they are given to create the assembly from. This step is important especially for long reads from for example Nanopore since the error rate is generally much larger than short reads. The software attempts to identify the errors in the sequence that was made by the sequencing machine and correct them before the actual assembly process begins. This is done by looking at the redundant reads or reads that overlap with each other and get a consensus in which variants are actually right versus sequencing errors. With a great performed read-correction by the assembler software, the amount of assembly errors is reduced. Furthermore, the correct overlaps are detected more easily and the assembly contiguity is increased. 
 
 **Assembly evaluation**
 
-13. How does your assembly compare with the reference assembly? What could have caused the differences?
+13. How does your assembly compare with the reference assembly? What could have caused the differences? 
+
+When comparing my assembly with the reference assembly found in the paper by Zhou et al. it is important to note that I have only assembled chromosome 3 whereas they have the moss's whole genome. Another reason for our assemblies to be different is the fact that I may have preprocessed the data in another way with different softwares, flags etc. Additionally, the parameters for the assembler may have been different. 
+
+My assembly: 
+QUAST
+- total length/assembly size: 11239466
+- largest contig: 2749357
+- N50: 1782991
+- GC content: 41.7%
+- L50: 3
+BUSCO
+- complete BUSCOs: 121 (7.5%)
+- Fragmented BUSCOs: 5 (0.3%)
+- Missing BUSCOs: 1488 (92.2%)
+
+CONTINUE AFTER VALUES OF REFERENCE CHR3 IS FOUND
+
 14. Do you think your assembly is better/worse than the public one?
+
+CONTINUE AFTER VALUES OF REFERENCE CHR3 IS FOUND
 
 **Annotation**
 
-15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?
+15. What types of features are detected by the software? Would you trust the prediction of some features over others and why? 
+
+BRAKER predicts:
+- protein-coding genes
+- exons
+- introns
+- CDS regions
+- transcripts (mRNA)
+- start/stop codons
+
+Generally, protein-coding genes and exons that are supported by RNA sequences are more trustworthy since the genes have been found twice, both at DNA and RNA levels. Therefore, transcripts that are supported by the genome assembly is more trustworthy. CDS regions also have a higher probability of representing actual functional genes since they contain all necessary parts such as start and stop codons without fragmentation between them. Features that are supported by other homologues found in databases are also a great way of increasing the probability of it being a functional region. 
+
 16. How can you evaluate the quality of the obtained functional annotation?
 17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
 18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
@@ -88,11 +118,11 @@ K-mers are fragments of length k that are taken from sequencing reads. The are u
 
 19. What percentage of your reads map back to your contigs? Why do you think that is?
 20. What do you interpret from your read coverage differences across the genome?
-21. Do you see big differences between replicates?
+21. Do you see big differences between replicates? 
 
 **Read counting**
 
-22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?
+22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed? 
 
 **Expression analyses**
 
