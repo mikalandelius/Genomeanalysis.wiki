@@ -234,19 +234,26 @@ Plot histogram of counts per gene. add up the number from all samples for gene 1
 
 **Expression analyses**
 
-23. If your expression results differ from those in the published article, why could it be?
+23. If your expression results differ from those in the published article, why could it be? 
+
+The most obvious reason why the results would differ is the fact that theirs is built on an assembly of the whole genome whereas mine only consists of chromosome 3. However, the RNA-seq data used for both mine and the paper's analyses is the same. Therefore, this mismatch of the RNA-seq data and assembly indicates that the exact same patterns has a very little probability of occurring. Furthermore, differences in sequence coverage, preprocessing such as trimming, reference annotation or choices of flags and their values for RNA mapping are all reasons for the expression results may differ. 
+
 24. How do the different samples and replicates cluster together? 
 
 PCA or HEATMAP
 
 25. How did you sort your differential expression results? Why? 
 
-# Sortera efter adjusted p-value
-result <- result[order(result$padj), ]
+The results were sorted by adjusted p-value (padj). This was chosen because it prioritizes the genes with the highest statistical significance while also checking for the false discovery rate when doing multiple tests as in this case with multiple groups. That is done by taking into account that when something is tested multiple times, the chance of that individual sample performing well randomly is higher with multiple tries. 
 
-The results were sorted by adjusted p-value (padj). This was chosen because it prioritizes 
+26. Do you need a normalization step? What would you normalize against? Does DESeq do it? 
 
-Differential expression results were sorted by adjusted p-value (padj), since this prioritizes statistically significant genes while controlling for false discovery rate in multiple testing. 
+A normalization step is required in order to make any inferences regarding the counts from the samples. Just because one sample had more reads than another, it does not directly mean that it in reality had a higher expression rate. It could as well be due to the machine in the first case just being more thorough and careful. Additionally, if one gene in a sample is highly active, it can "steal" space from other genes so it looks like they are not as active as in reality. 
 
-26. Do you need a normalization step? What would you normalize against? Does DESeq do it?
-27. What would you do to increase the statistical power of your expression analysis?
+The reads are normalized against the samples' own library size which makes up the total number of reads for the sample. One example is if gene A in sample 1 has 10 reads and library size 100 and gene A in sample 2 has 100 reads and library size 1000. If the read counts were to be compared directly, one could infer that sample 2 has a 10-fold gene A activity. This is however not correct since both samples' gene A take up 10% of the total space and they thereby have similar activity levels. During normalization, this is taken into account so that correct comparisons can be made between samples. 
+
+DESeq automatically performs the normalization step in the background. It calculates the size factor for each sample to rescale them into the right format so that they are comparable against each other. 
+
+27. What would you do to increase the statistical power of your expression analysis? 
+
+In order to increase the statistical power, I would ask for more samples than only three per condition, control and heat treated. This would reduce the variance and thereby improve the detection of the true differential expressions. An increased sequencing depth for the number of RNA reads would result in reduced technical noise and improve the sensitivity since the reads with low activity will have a higher number of reads. This decreases the risk of them being missed or overlooked. 
