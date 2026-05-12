@@ -48,7 +48,7 @@ igv, Bandage
 
 8. What intermediate steps generate informative output about the assembly? 
 
-?
+? fastqc?
 
 9. How many contigs do you expect? How many do you obtain? 
 
@@ -79,18 +79,27 @@ These assemblers are trying with varying algorithms to correct the sequence read
 When comparing my assembly with the reference assembly found in the paper by Zhou et al. it is important to note that I have only assembled chromosome 3 whereas they have the moss's whole genome. Another reason for our assemblies to be different is the fact that I may have preprocessed the data in another way with different softwares, flags etc. Additionally, the parameters for the assembler may have been different. 
 
 My assembly: 
+
 QUAST
 - total length/assembly size: 11239466
 - largest contig: 2749357
 - N50: 1782991
 - GC content: 41.7%
 - L50: 3
+
 BUSCO
 - complete BUSCOs: 121 (7.5%)
 - Fragmented BUSCOs: 5 (0.3%)
 - Missing BUSCOs: 1488 (92.2%)
 
+Paper's chr3 values approximated from their Figure 1A: 
+- chromosome size: 16.2 Mbp
+- GC content: 45%
+- 
+
 CONTINUE AFTER VALUES OF REFERENCE CHR3 IS FOUND
+https://figshare.com/articles/dataset/_em_strong_Niphotrichum_japonicum_strong_em_strong_genome_project_strong_/23573514?file=41352630
+download full genome, take out chr3 sequence, run QUAST (maybe also run BUSCO?)
 
 14. Do you think your assembly is better/worse than the public one?
 
@@ -100,7 +109,7 @@ CONTINUE AFTER VALUES OF REFERENCE CHR3 IS FOUND
 
 15. What types of features are detected by the software? Would you trust the prediction of some features over others and why? 
 
-BRAKER predicts:
+BRAKER3 predicts:
 - protein-coding genes
 - exons
 - introns
@@ -110,24 +119,134 @@ BRAKER predicts:
 
 Generally, protein-coding genes and exons that are supported by RNA sequences are more trustworthy since the genes have been found twice, both at DNA and RNA levels. Therefore, transcripts that are supported by the genome assembly is more trustworthy. CDS regions also have a higher probability of representing actual functional genes since they contain all necessary parts such as start and stop codons without fragmentation between them. Features that are supported by other homologues found in databases are also a great way of increasing the probability of it being a functional region. 
 
-16. How can you evaluate the quality of the obtained functional annotation?
-17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
+eggNOG-mapper predicts for each gene predicted by BRAKER: 
+- functional descriptions
+- orthologs
+- Gene Ontology (GO) terms
+- KEGG metabolic pathways
+- protein family classifications
+
+Annotations with high sequence similarity are found by looking for low E-values and are generally for trustworthy because the predicted gene is similar to a previously annotated gene. Furthermore, orthologs have similar functions which mens that if a gene has many orthologs, it is of higher probability that the gene is predicted correctly with the right function. Additionally, a gene within a conserved domain is a sign that the predicted function is correct. 
+
+16. How can you evaluate the quality of the obtained functional annotation? 
+
+BRAKER: 
+- predicted genes: 1775
+- transcripts: 2083
+- CDS: 14019
+- exons: 14019
+
+eggNOG-mapper: 
+- Annotated genes: 1290
+- Uncharacterized genes: 1
+- GO terms: 601
+- KEGG annotations: 667
+- PFAM domains: 1165
+
+When looking at a small sample, small E-values such as 2.05e-157 were found which indicate confidence in sequence similarity with other already known proteins. The high PFAM value shows strong support from conserved protein domains. 1290 of 1775 genes are annotated which corresponds to 485 genes (73%). XX (%) of the annotated genes have PFAM domains which is a relatively high share. This is good since conserved protein regions make the predictions more confident. 
+
+Ratio1: Genome size (bp) / number of genes
+- paper: 191 608 406 / 26 898 = 7 123 519 
+- analysis with my genome size: 11 239 466 / 1775 = 6 332 0935 
+- analysis with paper's chr3 size: 16 200 000 / 1775 = 9 126,761 
+Ratio2: Gene density (genes/100 kb)
+- paper: 14.39
+- analysis with my genome size: 1775 / 112 = 15.8
+- analysis with paper's chr3 size: 1775 / 162 = 11.0
+
+When comparing with the paper by Zhou et al., the ratios 1 and 2 found above are similar which indicates a good amount of predicted genes. Depending on which genome size is used for calculating the ratio, the values are different but both still relatively close to the paper's value. The ratios calculated with my own genome size are a little bit closer than the ones calculated with the paper's chr3 size. 
+
+17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
+
+My analysis: 
+- predicted genes: 1775
+- transcripts: 2083
+- CDS: 14019
+- exons: 14019
+
+FIND PAPER'S FEATURES IN THE FIGSHARE LINK BY ANALYSING .GFF FILE. 
+Paper's chr3: 
+- predicted genes: 
+- transcripts: 
+- CDS: 
+- exons: 
+
 18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+
+No hypothetical proteins were found but one was classified as uncharacterized. This means that almost all of the predicted proteins had either detected homologs or conserved domains in the searched databases. This could in turn mean that chromosome 3 is highly conserved as a whole and perhaps also that predicted proteins are linked to biological functions and protein families. In order to characterize the last gene, one could compare that gene directly with a closely related moss species or expand the reference databases with more genomes. 
 
 **Mapping**
 
-19. What percentage of your reads map back to your contigs? Why do you think that is?
-20. What do you interpret from your read coverage differences across the genome?
+19. What percentage of your reads map back to your contigs? Why do you think that is? 
+
+Control samples: 
+- sample 1: 
+  - Uniquely mapped reads: 6.21%
+  - Unmapped reads: 93,22% 
+- sample 2: 
+  - Uniquely mapped reads: 5.07%
+  - Unmapped reads: 94,47% 
+- sample 3: 
+  - Uniquely mapped reads: 5.17%
+  - Unmapped reads: 94,28% 
+- Average: 
+  - Uniquely mapped reads: 5,48%
+  - Unmapped reads: 93,99% 
+Heat samples: 
+- sample 1: 
+  - Uniquely mapped reads: 5.57%
+  - Unmapped reads: 93,85% 
+- sample 2: 
+  - Uniquely mapped reads: 5.77%
+  - Unmapped reads: 93,7% 
+- sample 3: 
+  - Uniquely mapped reads: 5.70%
+  - Unmapped reads: 93,76% 
+- Average: 
+  - Uniquely mapped reads: 5,68%
+  - Unmapped reads: 93,77% 
+Total average: 
+  - Uniquely mapped reads: 5.58%
+  - Unmapped reads: 93,88% 
+
+A low percentage of mapped reads is expected since the RNA sequences are from the whole genome whereas my assembly that it maps to consists of only chromosome 3. Therefore, a large amount of the RNA reads will not be able to be mapped since they are transcribed from another chromosome. 
+
+20. What do you interpret from your read coverage differences across the genome? 
+
+FIND COVERAGE WITH: 
+- IGV
+- samtools depth
+- Qualimap
+- bedtools genomecov
+
 21. Do you see big differences between replicates? 
+
+CREATE HEATMAPS OR PCA
+
+IF DIFFERENTIATION IS VISUALIZED THERE, THERE IS A BIG DIFFERENE BETWEEN HEAT AND CONTROL
 
 **Read counting**
 
 22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed? 
 
+PLOT HISTOGRAM IN R
+Plot histogram of counts per gene. add up the number from all samples for gene 1 and then gene2... this will give a plot where each pole is one gene with the total amount of counts from all samples. 
+
 **Expression analyses**
 
 23. If your expression results differ from those in the published article, why could it be?
-24. How do the different samples and replicates cluster together?
-25. How did you sort your differential expression results? Why?
+24. How do the different samples and replicates cluster together? 
+
+PCA or HEATMAP
+
+25. How did you sort your differential expression results? Why? 
+
+# Sortera efter adjusted p-value
+result <- result[order(result$padj), ]
+
+The results were sorted by adjusted p-value (padj). This was chosen because it prioritizes 
+
+Differential expression results were sorted by adjusted p-value (padj), since this prioritizes statistically significant genes while controlling for false discovery rate in multiple testing. 
+
 26. Do you need a normalization step? What would you normalize against? Does DESeq do it?
 27. What would you do to increase the statistical power of your expression analysis?
