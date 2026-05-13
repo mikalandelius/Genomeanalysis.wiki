@@ -44,7 +44,22 @@ Answered in question 1.
 
 7. What information can you get from the plots and reports given by the assembler (if you get any)? 
 
-igv, Bandage
+Assembly statistics: 
+- contigs: 9
+- largest contig: 2746011 bp
+
+The coverage for 8 of the contains is around 400x and 1 of them has a coverage of 85x. These are all good numbers in terms of coverage and makes the assembly reliable. The longest contig is shown as circular which might be because the assembler found a repeat in both ends and thereby put them together. 
+
+Bandage: 
+- nodes: 34
+- edges: 15 
+- total length: 16 419 384
+
+Small nodes in the graph are possibly repeats or transposon elements, such as the ones in the bottom of the page and the ones between longer nodes. Several nodes have edges showing possible connection paths. The connected nodes contain parts of the same reads but the assembler does not have enough information on how to properly connect them. 
+
+The bandage graph shows two nodes longer than the longest contig. In the final output, perhaps these nodes have been split into multiple contigs or removed completely which would be two possible reasons to why no contigs that large are found. 
+
+When looking at the graph colored by depth, almost all nodes have the same nuance of red indicating an even coverage and thereby a stable assembly. However one node is black and has significantly lower coverage than the rest at 112x. This region thereby shows signs of under expression, it increasing the risk of sequence errors and bias in this specific part of the data. With a coverage too low, these parts might not be able to connect and stay in fragments or full genes will be completely missed. On the other hand, if a region would be biased by overrepresentation, multiple copies of the same sequence may be flagged as one sequence when it in reality is a repeat region. 
 
 8. What intermediate steps generate informative output about the assembly? 
 
