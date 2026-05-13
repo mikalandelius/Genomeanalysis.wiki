@@ -63,7 +63,7 @@ When looking at the graph colored by depth, almost all nodes have the same nuanc
 
 8. What intermediate steps generate informative output about the assembly? 
 
-? fastqc?
+QUAST shows structural statistics and BUSCO evaluates the genome by looking at the completeness of individual genes. Flye gives an output file with basic information regarding the assembly and its contigs. Pilon gives output of how much the assembly has improved with polishing by showing for example base accuracy. Merqury give information about the quality of the assembly without the need of a reference genome. 
 
 9. How many contigs do you expect? How many do you obtain? 
 
@@ -96,21 +96,20 @@ When comparing my assembly with the reference assembly found in the paper by Zho
 My assembly: 
 
 QUAST
-- total length/assembly size: 11239466
-- largest contig: 2749357
-- N50: 1782991
+- total length/assembly size: 11 239 466
+- largest contig: 2 749 357
+- N50: 1 782 991
 - GC content: 41.7%
 - L50: 3
 
 BUSCO
 - complete BUSCOs: 121 (7.5%)
 - Fragmented BUSCOs: 5 (0.3%)
-- Missing BUSCOs: 1488 (92.2%)
+- Missing BUSCOs: 1 488 (92.2%)
 
 Paper's chr3 values approximated from their Figure 1A: 
 - chromosome size: 16.2 Mbp
 - GC content: 45%
-- 
 
 CONTINUE AFTER VALUES OF REFERENCE CHR3 IS FOUND
 https://figshare.com/articles/dataset/_em_strong_Niphotrichum_japonicum_strong_em_strong_genome_project_strong_/23573514?file=41352630
