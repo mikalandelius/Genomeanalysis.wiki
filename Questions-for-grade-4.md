@@ -93,31 +93,22 @@ These assemblers are trying with varying algorithms to correct the sequence read
 
 When comparing my assembly with the reference assembly found in the paper by Zhou et al. it is important to note that I have only assembled chromosome 3 whereas they have the moss's whole genome. Another reason for our assemblies to be different is the fact that I may have preprocessed the data in another way with different softwares, flags etc. Additionally, the parameters for the assembler may have been different. 
 
-My assembly: 
-
-QUAST
-- total length/assembly size: 11 239 466
-- largest contig: 2 749 357
-- N50: 1 782 991
-- GC content: 41.7%
-- L50: 3
-
-BUSCO
-- complete BUSCOs: 121 (7.5%)
-- Fragmented BUSCOs: 5 (0.3%)
-- Missing BUSCOs: 1 488 (92.2%)
-
-Paper's chr3 values approximated from their Figure 1A: 
-- chromosome size: 16.2 Mbp
-- GC content: 45%
-
-CONTINUE AFTER VALUES OF REFERENCE CHR3 IS FOUND
-https://figshare.com/articles/dataset/_em_strong_Niphotrichum_japonicum_strong_em_strong_genome_project_strong_/23573514?file=41352630
-download full genome, take out chr3 sequence, run QUAST (maybe also run BUSCO?)
+| Metric | My Assembly | Paper's chr3 Assembly |
+|---|---:|---:|
+| **QUAST** |||
+| Total length / Assembly size | 11 239 466 bp | 16 562 260 bp |
+| Largest contig | 2 749 357 bp | 16 562 260 bp |
+| N50 | 1 782 991 bp | 16 562 260 bp |
+| GC content | 41.7% | 41.76% |
+| L50 | 3 | 1 |
+| **BUSCO** |||
+| Complete BUSCOs | 121 (7.5%) | 149 (9.2%) |
+| Fragmented BUSCOs | 5 (0.3%) | 8 (0.5%) |
+| Missing BUSCOs | 1 488 (92.2%) | 1 457 (90.3%) |
 
 14. Do you think your assembly is better/worse than the public one?
 
-CONTINUE AFTER VALUES OF REFERENCE CHR3 IS FOUND
+The most obvious difference in quality between the two assemblies is the number of contigs where my assembly had 9 contigs and the paper only had one. This means that their assembly was much more complete and contiguous which can also be shown when comparing the values of Largest contig, N50 and L50. However, the GC content is close to identical suggesting similar genomic sequence composition. The BUSCO values of the paper's chromosome 3 assembly indicate a slightly better assembly as the number of complete BUSCOs is larger and missing BUSCOs is smaller. 
 
 **Annotation**
 
@@ -162,28 +153,26 @@ When looking at a small sample, small E-values such as 2.05e-157 were found whic
 Ratio1: Genome size (bp) / number of genes
 - paper: 191 608 406 / 26 898 = 7 123 519 
 - analysis with my genome size: 11 239 466 / 1775 = 6 332 0935 
-- analysis with paper's chr3 size: 16 200 000 / 1775 = 9 126,761 
+- analysis with paper's chr3 size: 16 562 260 / 1775 = 9 330,851
 Ratio2: Gene density (genes/100 kb)
 - paper: 14.39
 - analysis with my genome size: 1775 / 112 = 15.8
-- analysis with paper's chr3 size: 1775 / 162 = 11.0
+- analysis with paper's chr3 size: 1775 / 166 = 10.7
 
 When comparing with the paper by Zhou et al., the ratios 1 and 2 found above are similar which indicates a good amount of predicted genes. Depending on which genome size is used for calculating the ratio, the values are different but both still relatively close to the paper's value. The ratios calculated with my own genome size are a little bit closer than the ones calculated with the paper's chr3 size. 
 
 17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
 
-My analysis: 
-- predicted genes: 1775
-- transcripts: 2083
-- CDS: 14019
-- exons: 14019
+| Feature | My Assembly | Paper's chr3 Assembly |
+|---|---:|---:|
+| Predicted genes | 1 775 | 2 580 |
+| Transcripts | 2 083 | 2 787 |
+| CDS | 14 019 | 14 364 |
+| Exons | 14 019 | 0 |
 
-FIND PAPER'S FEATURES IN THE FIGSHARE LINK BY ANALYSING .GFF FILE. 
-Paper's chr3: 
-- predicted genes: 
-- transcripts: 
-- CDS: 
-- exons: 
+Overall, my assembly detects fewer genomic features than the public assembly, especially for predicted genes and transcripts. This difference is likely due to the lower completeness and higher fragmentation of my assembly, which may have caused some genes to be partially assembled or missed entirely during annotation. The CDS counts are more similar between the two assemblies, suggesting that many coding regions were still recovered even though the overall gene models were less complete. 
+
+The reason my assembly has the same number of exons and CDS regions is likely because the annotation pipeline predicted only coding exons. This results in identical counts. The paper reporting 0 exons does most likely not mean that the chromosome lacks exons. Instead, exon features were probably not included in the annotation file or were not counted during feature extraction. 
 
 18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
 
@@ -193,35 +182,17 @@ No hypothetical proteins were found but one was classified as uncharacterized. T
 
 19. What percentage of your reads map back to your contigs? Why do you think that is? 
 
-Control samples: 
-- sample 1: 
-  - Uniquely mapped reads: 6.21%
-  - Unmapped reads: 93,22% 
-- sample 2: 
-  - Uniquely mapped reads: 5.07%
-  - Unmapped reads: 94,47% 
-- sample 3: 
-  - Uniquely mapped reads: 5.17%
-  - Unmapped reads: 94,28% 
-- Average: 
-  - Uniquely mapped reads: 5,48%
-  - Unmapped reads: 93,99% 
-Heat samples: 
-- sample 1: 
-  - Uniquely mapped reads: 5.57%
-  - Unmapped reads: 93,85% 
-- sample 2: 
-  - Uniquely mapped reads: 5.77%
-  - Unmapped reads: 93,7% 
-- sample 3: 
-  - Uniquely mapped reads: 5.70%
-  - Unmapped reads: 93,76% 
-- Average: 
-  - Uniquely mapped reads: 5,68%
-  - Unmapped reads: 93,77% 
-Total average: 
-  - Uniquely mapped reads: 5.58%
-  - Unmapped reads: 93,88% 
+| Condition | Sample | Uniquely Mapped Reads | Unmapped Reads |
+|---|---|---:|---:|
+| **Control** | Sample 1 | 6.21% | 93.22% |
+|  | Sample 2 | 5.07% | 94.47% |
+|  | Sample 3 | 5.17% | 94.28% |
+|  | **Average** | **5.48%** | **93.99%** |
+| **Heat** | Sample 1 | 5.57% | 93.85% |
+|  | Sample 2 | 5.77% | 93.70% |
+|  | Sample 3 | 5.70% | 93.76% |
+|  | **Average** | **5.68%** | **93.77%** |
+| **Total Average** | All Samples | **5.58%** | **93.88%** |
 
 A low percentage of mapped reads is expected since the RNA sequences are from the whole genome whereas my assembly that it maps to consists of only chromosome 3. Therefore, a large amount of the RNA reads will not be able to be mapped since they are transcribed from another chromosome. 
 
