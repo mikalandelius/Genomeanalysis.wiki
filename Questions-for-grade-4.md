@@ -198,11 +198,7 @@ A low percentage of mapped reads is expected since the RNA sequences are from th
 
 20. What do you interpret from your read coverage differences across the genome? 
 
-FIND COVERAGE WITH: 
-- IGV
-- samtools depth
-- Qualimap
-- bedtools genomecov
+When visualizing the coverage in igv by aligning the RNA-seq reads to my assembly, the coverage throughout the whole chromosome is found to vary. There are certain peaks where the gene expression is high and there are also other areas where the gene expression is non-existent. This is expected as not all genes on a chromosome are expressed at the same time. When comparing the control samples with the heat treated samples, the coverage patterns of their tracks look very similar with only several parts where they differ. This thereby suggests that the gene expression is not affected very much by the heat but until those kinds of conclusions can be drawn, further analyses are to be made where more clear statistics can be presented and compared between the two conditions. 
 
 21. Do you see big differences between replicates? 
 
