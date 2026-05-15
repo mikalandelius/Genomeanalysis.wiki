@@ -200,18 +200,27 @@ A low percentage of mapped reads is expected since the RNA sequences are from th
 
 When visualizing the coverage in igv by aligning the RNA-seq reads to my assembly, the coverage throughout the whole chromosome is found to vary. There are certain peaks where the gene expression is high and there are also other areas where the gene expression is non-existent. This is expected as not all genes on a chromosome are expressed at the same time. When comparing the control samples with the heat treated samples, the coverage patterns of their tracks look very similar with only several parts where they differ. This thereby suggests that the gene expression is not affected very much by the heat but until those kinds of conclusions can be drawn, further analyses are to be made where more clear statistics can be presented and compared between the two conditions. 
 
+<img width="1150" height="702" alt="coverage_igv" src="https://github.com/user-attachments/assets/db854fae-344c-47d8-96fc-6beb676e7c16" />
+
 21. Do you see big differences between replicates? 
 
-CREATE HEATMAPS OR PCA
-
-IF DIFFERENTIATION IS VISUALIZED THERE, THERE IS A BIG DIFFERENE BETWEEN HEAT AND CONTROL
+As visualized in the igv plot, the replicates show overall similar coverage patterns across chromosome 3, indicating good consistency between samples. However, Heat_treated_2 seems to have a generally lower expression throughout the whole chromosome when comparing with the other replicates within the condition but also with the control condition samples. 
 
 **Read counting**
 
 22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed? 
 
-PLOT HISTOGRAM IN R
-Plot histogram of counts per gene. add up the number from all samples for gene 1 and then gene2... this will give a plot where each pole is one gene with the total amount of counts from all samples. 
+As shown in the histogram below, a large pole to the left is shown that visualizes how there is a large count 
+REDOOOOO PLOT? SHOULD BE THE SAME NUMBER OF POLES AS GENES
+
+Metrics: 
+- Expressed genes (>10 counts): 1 334 
+- Total genes: 1 775 
+- Percentage expressed: 75.15%
+
+I have chosen 10 counts as cutoff value which means that all genes with 10 or higher counts are interpreted as expressed. This value was chosen because it is the same value that was used for creating the filtration step when running DESeq2. 
+
+<img width="1000" height="800" alt="counts_histogram" src="https://github.com/user-attachments/assets/9f4db536-6e6a-498f-915a-8dd4b57033be" />
 
 **Expression analyses**
 
@@ -221,7 +230,9 @@ The most obvious reason why the results would differ is the fact that theirs is 
 
 24. How do the different samples and replicates cluster together? 
 
-PCA or HEATMAP
+As visualized in the PCA plot, the heat treated samples clearly cluster together in the bottom right corner. However, only two of the control samples cluster together in the bottom left corner whereas the third one is an outlier far away from both clusters in the top. This outlier could be due to biological or technical variation, but also because the RNA-seq data was only mapped to chromosome 3. Since the two clusters in the bottom separate clearly along the x-axis, the conclusion can be drawn that the gene expressions differ significantly between the two conditions. This means that the applied heat affects gene expression. Additionally, the tight cluster of heat treated samples show high consistency and good reproducibility which indicate real and significant results. 
+
+<img width="2400" height="1800" alt="PCA_plot" src="https://github.com/user-attachments/assets/27ee6afc-7299-44b9-a3b5-e390c448b5e7" />
 
 25. How did you sort your differential expression results? Why? 
 
