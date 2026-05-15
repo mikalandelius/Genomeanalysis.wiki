@@ -210,15 +210,14 @@ As visualized in the igv plot, the replicates show overall similar coverage patt
 
 22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed? 
 
-As shown in the histogram below, a large pole to the left is shown that visualizes how there is a large count 
-REDOOOOO PLOT? SHOULD BE THE SAME NUMBER OF POLES AS GENES
+As shown in the histogram below, a large pole to the left is shown that visualizes how there is a large number of genes that are not expressed or expressed very weakly. This is expected since the RNA-sequence reads are from the whole genome which means that the expressed genes that are not detected on my assembly of chromosome 3 will end up in that pole to the left. In the area of the x-axis going from approximately 2.5 to 4, there is a relatively large number of genes expressed. This means that around 300 to 10 000 counts are found for each of these genes. 
 
 Metrics: 
 - Expressed genes (>10 counts): 1 334 
 - Total genes: 1 775 
 - Percentage expressed: 75.15%
 
-I have chosen 10 counts as cutoff value which means that all genes with 10 or higher counts are interpreted as expressed. This value was chosen because it is the same value that was used for creating the filtration step when running DESeq2. 
+I have chosen 10 counts as cutoff value which means that all genes with 10 or higher counts are interpreted as expressed. This value was chosen because it is the same value that was used for creating the filtration step when running DESeq2. As mentioned above, approximately 75% of all genes on chromosome 3 were expressed in at least one of the samples. 
 
 <img width="1000" height="800" alt="counts_histogram" src="https://github.com/user-attachments/assets/9f4db536-6e6a-498f-915a-8dd4b57033be" />
 
