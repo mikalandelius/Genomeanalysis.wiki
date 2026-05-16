@@ -26,11 +26,15 @@ Generally, Hi-C data are not ideal for assembling a full scaffold. This is due t
 
 4. What is the size of the largest contig in your assembly with Hi-C data? How does it compare to your assembly without Hi-C data? 
 
-Total length: 11 239 866
-Largest contig: 5 520 096
-Number of contigs: 5
-N50: 2 749 357
-L50: 2
+As shown in the table below, the overall quality of the assembly increased in terms of structural annotation. This is due to that the largest contig after utilizing the Hi-C data is larger, N50 value is larger and L50 is smaller. As expected, the GC-content is unchanged. However, the total length has increased with 400 basepairs. This length increase can be explained by how the YaHS handles non-overlapping contigs. When YaHS determines that two contigs belong together but lack an overlapping sequence, it bridges them by inserting a gap composed of placeholder base pairs ('N's), as the exact intervening sequence remains unknown. By default, YaHS inserts 100 'N's per merge. This aligns perfectly with the results: the initial 9 contigs were scaffolded into 5 final sequences, requiring exactly 4 merges (\(4 \times 100 = 400\text{ bp}\)), which accounts for the total length difference. 
+
+| Metric | Without Hi-C | With Hi-C |
+|---|---:|---:|
+| Total length / Assembly size | 11 239 466 bp | 11 239 866 bp |
+| Largest contig | 2 749 357 bp | 5 520 096 bp |
+| N50 | 1 782 991 bp | 2 749 357 bp |
+| GC content | 41.7% | 41.7% |
+| L50 | 3 | 2 |
 
 **Assembly Evaluation with Merqury**
 1. What is a k-mer and why is it useful in assembling genomes?
