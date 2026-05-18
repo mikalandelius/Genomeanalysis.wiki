@@ -28,7 +28,7 @@ The reason my assembly has the same number of exons and CDS regions is likely be
 
 Software: eggNOG-mapper
 
-EXPLANATION
+The software eggNOG-mapper used the gene predictions given by BRAKER to perform the functional analysis of the genes. The predicted genes were searched against the large eggNOG database to classify a gene to its corresponding gene function. EggNOG-mapper works by first searching for orthologs to the given gene. When a match is found, the gene saves all the biological information available for the ortholog, such as GO terms, KEGG pathways and COG categories. Finally, the software outputs a list of genes with their corresponding functional labels.  
 
 eggNOG-mapper predicts for each gene predicted by BRAKER:
 
@@ -46,4 +46,4 @@ GO terms: 601
 KEGG annotations: 667
 PFAM domains: 1165
 
-When looking at a small sample, small E-values such as 2.05e-157 were found which indicate confidence in sequence similarity with other already known proteins. The high PFAM value shows strong support from conserved protein domains. 1290 of 1775 genes are annotated which corresponds to 485 genes (73%). XX (%) of the annotated genes have PFAM domains which is a relatively high share. This is good since conserved protein regions make the predictions more confident. 
+When looking at a small sample, small E-values such as 2.05e-157 were found which indicate confidence in sequence similarity with other already known proteins. The high PFAM value shows strong support from conserved protein domains. 1290 of 1775 genes are annotated which corresponds to 485 genes (73%). 1165 (90%) of the annotated genes have PFAM domains which is a relatively high share. This is good since conserved protein regions make the predictions more confident. 
