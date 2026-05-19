@@ -5,20 +5,7 @@ Short reads are generally less informative than longer reads when creating the f
 
 2. How can you tell from Hi-C data if two parts of a chromosome have been joined together? 
 
-By visualizing the results in a Hi-C contact map 
-
-ANSWER WHEN CONTACT MAP IS DONE
-
-"You examine the Hi-C contact map.
-Correctly joined regions show:
-a strong interaction signal near the diagonal,
-smooth decay of contacts with increasing distance.
-If two regions are incorrectly joined:
-there may be an abrupt drop in interaction frequency,
-weak contacts across the join,
-or unusual off-diagonal interaction patterns.
-In other words:
-A true chromosomal join is supported by many Hi-C contacts between neighboring regions, while a false join shows weak or inconsistent interaction signals" - C
+By visualizing the results in a Hi-C heatmap, two correctly joined regions will show a strong interaction signal along the diagnonal because the diagonal shows where the assembly aligns with itself. Furthermore, it will show a smooth decay the further away you go because a correctly assembled genome will show that the larger the distance between two parts of the genome, the less contacts are detected between them. However, if the software has assembled incorrectly, it will be visualized in the heatmap by showing an abrupt drop or a complete gap in the interaction signal directly on the diagonal and also strong dots far away from the diagonal. This could be for example if two very distant parts without any Hi-C connections have been joined together or if two parts had strong interactions but ended up far away from each other. 
 
 3. What if you try to assemble a scaffold using Hi-C data alone? 
 
