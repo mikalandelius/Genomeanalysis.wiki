@@ -45,7 +45,7 @@ I have chosen 10 counts as cutoff value which means that all genes with 10 or hi
 
 Software: DESeq2
 
-
+The software DESeq2 used the count matrix from FeatureCounts to explore if there were any significant differences between the gene expression of the two conditions heat treated and control. Furthermore, the specific genes that differ between the condition could be found. This would help with identifying if there were certain genes or gene groups that are active during heat pressure. 
 
 As visualized in the PCA plot, the heat treated samples clearly cluster together in the bottom right corner. However, only two of the control samples cluster together in the bottom left corner whereas the third one is an outlier far away from both clusters in the top. This outlier could be due to biological or technical variation, but also because the RNA-seq data was only mapped to chromosome 3. Since the two clusters in the bottom separate clearly along the x-axis, the conclusion can be drawn that the gene expressions differ significantly between the two conditions. This means that the applied heat affects gene expression. Additionally, the tight cluster of heat treated samples show high consistency and good reproducibility which indicate real and significant results. 
 
