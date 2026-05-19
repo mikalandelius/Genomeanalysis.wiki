@@ -148,7 +148,7 @@ eggNOG-mapper:
 - KEGG annotations: 667
 - PFAM domains: 1165
 
-When looking at a small sample, small E-values such as 2.05e-157 were found which indicate confidence in sequence similarity with other already known proteins. The high PFAM value shows strong support from conserved protein domains. 1290 of 1775 genes are annotated which corresponds to 485 genes (73%). XX (%) of the annotated genes have PFAM domains which is a relatively high share. This is good since conserved protein regions make the predictions more confident. 
+When looking at a small sample, small E-values such as 2.05e-157 were found which indicate confidence in sequence similarity with other already known proteins. The high PFAM value shows strong support from conserved protein domains. 1290 of 1775 genes are annotated which corresponds to 485 genes (73%). 1165 (90%) of the annotated genes have PFAM domains which is a relatively high share. This is good since conserved protein regions make the predictions more confident. 
 
 Ratio1: Genome size (bp) / number of genes
 - paper: 191 608 406 / 26 898 = 7 123 519 
@@ -210,7 +210,7 @@ As visualized in the igv plot, the replicates show overall similar coverage patt
 
 22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed? 
 
-As shown in the histogram below, a large pole to the left is shown that visualizes how there is a large number of genes that are not expressed or expressed very weakly. This is expected since the RNA-sequence reads are from the whole genome which means that the expressed genes that are not detected on my assembly of chromosome 3 will end up in that pole to the left. In the area of the x-axis going from approximately 2.5 to 4, there is a relatively large number of genes expressed. This means that around 300 to 10 000 counts are found for each of these genes. 
+As shown in the histogram below, a large pole to the left is shown that visualizes how there is a large number of genes that are not expressed or expressed very weakly. This is expected since not all genes on chromosome 3 will be expressed at the same time. In the area of the x-axis going from approximately 2.5 to 4, there is a relatively large number of genes expressed. This means that around 300 to 10 000 counts are found for each of these genes. 
 
 Metrics: 
 - Expressed genes (>10 counts): 1 334 
