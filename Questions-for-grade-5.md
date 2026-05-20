@@ -32,6 +32,8 @@ A k-mer is a DNA sequence of length k and these are used in the way that a seque
 
 A large peak is found to the left which could represent sequencing errors, incorrect k-mers and possible noise in the data. This is expected in raw sequencing data. There is a large peak at approximately 300x coverage, which shows the true genomic k-mers that are supported by many reads. It can be seen that the red Pilon curve is higher and sharper/concentrated than the gray raw reads curve. This shows that after polishing, the consensus accuracy has improved, which is expected. 
 
+<img width="1800" height="1500" alt="run1 spectra-asm fl" src="https://github.com/user-attachments/assets/406eb3a4-78e2-4daa-b50f-b8d51d4fee3f" />
+
 3. Why does Merqury use raw reads and not the assembly as “ground truth”? 
 
 Merqury uses raw reads because the represent the original data whereas using the assembly would be a bit biased. This is because the assembly would be considered the "truth" and incorrectly sequenced parts would be considered correct and missing regions would not be detected. The raw reads work as an unseen validation set that Merqury can use. Here, it must be assumed that the raw reads represent the true sequences where the sequencing errors have a low frequency. Therefore, it is a good option to use short reads when running Merqury as they have much lower error rate than long reads. 
