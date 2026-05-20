@@ -24,7 +24,18 @@ As shown in the table below, the overall quality of the assembly increased in te
 | L50 | 3 | 2 |
 
 **Assembly Evaluation with Merqury**
-1. What is a k-mer and why is it useful in assembling genomes?
-2. What does your k-mer distribution look like? Is it different from your expectations?
-3. Why does Merqury use raw reads and not the assembly as “ground truth”?
-4. Why is choosing k important?
+1. What is a k-mer and why is it useful in assembling genomes? 
+
+A k-mer is a DNA sequence of length k and these are used in the way that a sequence or a full assembly is divided into into these short overlapping fragments to find information about the quality of the assembly. They can be used to find the sequencing coverage, where correctly sequenced parts would be found in many k-mers whereas incorrect parts would only be found on a few k-mers. They can also help with connecting the right overlapping sequences between two reads during assembly. Finally, what has been done during this project, k-mers are a great way of evaluating an assembly without the need of a reference genome. 
+
+2. What does your k-mer distribution look like? Is it different from your expectations? 
+
+
+
+3. Why does Merqury use raw reads and not the assembly as “ground truth”? 
+
+Merqury uses raw reads because the represent the original data whereas using the assembly would be a bit biased. This is because the assembly would be considered the "truth" and incorrectly sequenced parts would be considered correct and missing regions would not be detected. The raw reads work as an unseen validation set that Merqury can use. Here, it must be assumed that the raw reads represent the true sequences where the sequencing errors have a low frequency. Therefore, it is a good option to use short reads when running Merqury as they have much lower error rate than long reads. 
+
+4. Why is choosing k important? 
+
+Choosing the right k is crucial because it allows for the preferred specificity, sensitivity and computational load. Using a k that is too small will result in a lot of short fragments where many of them will not be unique. Because of that, it will be hard to distinguish repetitive regions and false overlaps may occur. On the other hand, if k is too large, one sequencing error will occur on multiple k-mers making them incorrect. Since the k-mers are so long, the probability of getting high coverage for a sequence is smaller, which will lead to the software detecting it as noise. 
