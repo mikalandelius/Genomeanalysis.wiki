@@ -30,7 +30,7 @@ A k-mer is a DNA sequence of length k and these are used in the way that a seque
 
 2. What does your k-mer distribution look like? Is it different from your expectations? 
 
-
+A large peak is found to the left which could represent sequencing errors, incorrect k-mers and possible noise in the data. This is expected in raw sequencing data. There is a large peak at approximately 300x coverage, which shows the true genomic k-mers that are supported by many reads. It can be seen that the red Pilon curve is higher and sharper/concentrated than the gray raw reads curve. This shows that after polishing, the consensus accuracy has improved, which is expected. 
 
 3. Why does Merqury use raw reads and not the assembly as “ground truth”? 
 
