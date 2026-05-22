@@ -8,9 +8,15 @@ When looking at the FastQC report for Nanopore, the long reads initially had a l
 
 <img width="447" height="323" alt="Skärmavbild 2026-05-22 kl  14 52 51" src="https://github.com/user-attachments/assets/607076fa-9eaf-43ba-8c93-4f2d7560248e" />
 
-However, the Illumina short reads, Hi-C reads and RNA-seq reads already showed relatively high quality. This could be shown for example in the beginning where it looked like the adapters had already been trimmed and also since both had high "per base sequence quality" since all reads were in the green zone above Q20. The GC content graph followed a normal distribution, the adapter content was at 0 and the "per base sequence content" graph showed relative balance between the four nucleotides. These are all indications of good quality. 
+However, the Illumina short reads, Hi-C reads and RNA-seq reads already showed relatively high quality. This could be shown for example in the beginning where it looked like the adapters had already been trimmed and also since both had high "per base sequence quality" since all reads were in the green zone above Q20. The GC content graph followed a normal distribution, the adapter content was at 0 and the "per base sequence content" graph showed relative balance between the four nucleotides. These are all indications of good quality. For the RNA-seq data, some of the samples showed in the "Per base sequence content" plot rather noisy results in the first 10 positions. However, I did not want to trim them with the risk of removing too much important information and reduce the coverage. 
 
 <img width="797" height="595" alt="Skärmavbild 2026-05-20 kl  16 52 12" src="https://github.com/user-attachments/assets/5001333e-f7ae-4ec7-84b2-b83b1bf12629" />
+
+Figure 1: Per base sequence quality plot from FastQC report on Illumina short reads R1. 
+
+<img width="799" height="572" alt="Skärmavbild 2026-05-22 kl  15 07 43" src="https://github.com/user-attachments/assets/6c83a5d6-e538-4736-8e76-5fb13582e646" />
+
+Figure 2: Per base sequence quality plot from FastQC report on Illumina Control 1 f1 RNA-seq reads. 
 
 # Trimming
 
