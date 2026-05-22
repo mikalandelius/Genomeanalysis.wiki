@@ -6,11 +6,11 @@ A quality control using FastQC was done on all given raw reads: Nanopore long re
 
 When looking at the FastQC report for Nanopore, the long reads initially had a low overall "Per base sequence quality". The "Sequence length distribution" showed a substantial proportion of very short reads. Finally, there was a lot of noise in the first 10 positions.   It is expected for Nanopore to show worse quality than Illumina due to the longer reads but it still seemed fit to try a little bit of trimming on the long reads to investigate if the quality could improve without a lot of information getting lost. 
 
-[Nanofilt_Nanopore_fastqc.html](https://github.com/user-attachments/files/28149578/Nanofilt_Nanopore_fastqc.html)
+<img width="447" height="323" alt="Skärmavbild 2026-05-22 kl  14 52 51" src="https://github.com/user-attachments/assets/607076fa-9eaf-43ba-8c93-4f2d7560248e" />
 
 However, the Illumina short reads, Hi-C reads and RNA-seq reads already showed relatively high quality. This could be shown for example in the beginning where it looked like the adapters had already been trimmed and also since both had high "per base sequence quality" since all reads were in the green zone above Q20. The GC content graph followed a normal distribution, the adapter content was at 0 and the "per base sequence content" graph showed relative balance between the four nucleotides. These are all indications of good quality. 
 
-[chr3_illumina_R1_fastqc.html](https://github.com/user-attachments/files/28149619/chr3_illumina_R1_fastqc.html)
+<img width="797" height="595" alt="Skärmavbild 2026-05-20 kl  16 52 12" src="https://github.com/user-attachments/assets/5001333e-f7ae-4ec7-84b2-b83b1bf12629" />
 
 # Trimming
 
@@ -29,4 +29,4 @@ After trimming, a FastQC report was produced for the Nanopore long reads again. 
 
 Furthermore, it is clear that the overall quality of the reads has improved. It seemed as the headcrop flag affected the quality the most. This was shown in the "Per base sequence quality" graph where the starting reads quality went from around 10 to 16. 
 
-[chr3_clean_nanopore_fastqc.html](https://github.com/user-attachments/files/28149604/chr3_clean_nanopore_fastqc.html)
+<img width="582" height="312" alt="Skärmavbild 2026-05-22 kl  14 53 24" src="https://github.com/user-attachments/assets/5a785dae-41b1-4b55-8a45-62ebc6f427ce" />
