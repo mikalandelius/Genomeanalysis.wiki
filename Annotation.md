@@ -47,3 +47,5 @@ KEGG annotations: 667
 PFAM domains: 1165
 
 When looking at a small sample, small E-values such as 2.05e-157 were found which indicate confidence in sequence similarity with other already known proteins. The high PFAM value shows strong support from conserved protein domains. 1290 of 1775 genes are annotated which corresponds to 485 genes (73%). 1165 (90%) of the annotated genes have PFAM domains which is a relatively high share. This is good since conserved protein regions make the predictions more confident. 
+
+[cog_plot.pdf](https://github.com/user-attachments/files/28151533/cog_plot.pdf)
