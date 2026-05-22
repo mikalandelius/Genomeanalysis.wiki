@@ -4,6 +4,15 @@ Software: Flye
 
 Flye was used to assemble the Nanopore long reads into an assembly consisting of contigs. In the script, the flag -genome_size was set to 40m which was a bit of an overshoot since the real size of chromosome 3 according to the paper is approximately 16 Mbp. Therefore, the flag should have been set to 16m. However, this flag does not affect the final output size of the assembly, but it adjusts hyperparameters used when doing the actual assembly. Perhaps, my assembly got a little bit worse quality due to the miss in the value of the genome size flag but the final output size of my assembly should not have been affected significantly. 
 
+| **Metric** | **My Assembly** |
+|---|---:|
+| Total length / Assembly size | 11 225 133 bp |
+| Number of contigs | 9 |
+| Largest contig | 2 746 011 bp |
+| N50 | 1 780 704 bp |
+| GC content | 41.86% |
+| L50 | 3 |
+
 Assembly statistics:
 
 contigs: 9
