@@ -52,5 +52,9 @@ A completeness of approximately 58% is relatively low because it means that arou
 
 A quality value of 28.88 is on the other hand relatively good because it corresponds to 99.87% base accuracy. The QV bases its score on the total amount of incorrect bases in relation to the total amount of bases. Additionally, Merqury also produces QV for each contig where the highest QV was 35.31 and the lowest 21.26. This rather large span shows that some regions still contain substantial sequencing or assembly errors. 
 
+When observing the first image below, a large peak is found to the left which could represent sequencing errors, incorrect k-mers and possible noise in the data. This is expected in raw sequencing data. There is a large peak at approximately 300x coverage, which shows the true genomic k-mers that are supported by many reads. It can be seen that the red Pilon curve is higher and sharper/concentrated than the gray raw reads curve. This shows that after polishing, the consensus accuracy has improved, which is expected. 
+
+In the second image, a similar plot is shown but it also visualizes that almost the full plot is red. This shows that all k-mers are unique from the raw reads. This means that the genome consists of only one copy which aligns with the fact that mosses are haploid. 
+
 <img width="1800" height="1500" alt="run1 pilon spectra-cn fl" src="https://github.com/user-attachments/assets/d98b0c63-e848-47c9-a3eb-9fda82249d01" />
 <img width="1800" height="1500" alt="run1 spectra-asm fl" src="https://github.com/user-attachments/assets/d93da5d7-e8d4-4ec6-ada3-72423adc7854" />
